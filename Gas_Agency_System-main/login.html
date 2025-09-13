@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GasEase Agency - Login</title>
+
+    <!-- Font Awesome & Custom CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.1/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+
+    <!-- Start header -->
+    <header class="header background">
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images/logo.jpg" alt="logo">
+                <a href="index.html" class="lgname">Gas<span>Ease</span></a>
+            </div>
+            <ul class="nav-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="login.html">Logout</a></li>
+            </ul>
+            <div class="bargar">
+                <div class="line"></div>
+                <div class="line"></div>
+                <div class="line"></div>
+            </div>
+        </nav>
+    </header>
+    <!-- Ends header -->
+
+    <!-- Start Mainbox -->
+    <div class="main">
+
+        <!-- Login section starts -->
+        <div class="box">
+            <div class="login">
+                <div class="form">
+                    <h2>Login Here</h2>
+
+                    <input type="email" name="email" placeholder="Email" id="email">
+                    <input type="password" name="password" placeholder="Password" id="password">
+
+                    <button class="btn" id="login">Login</button>
+
+                    <p class="link">Don't have an account? <br>
+                        <a href="signup.html">Sign up here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>
+                Copyright &copy; 2024-2025
+                www.gasease-agency.com | All rights reserved
+            </p>
+        </footer>
+        <!-- Footer -->
+    </div>
+    <!-- End Mainbox -->
+
+    <!-- JS for Toggle (if any navbar responsive) -->
+    <script src="js/main.js"></script>
+
+    <!-- Firebase and Login Logic -->
+    <script type="module">
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAlwl2UdUcNqnxbf88rxlOg7dZUBYyYvuI",
+            authDomain: "gas-system-624d7.firebaseapp.com",
+            projectId: "gas-system-624d7",
+            storageBucket: "gas-system-624d7.appspot.com",
+            messagingSenderId: "37872274327",
+            appId: "1:37872274327:web:57bd41a547b1040f4712d2"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        const loginBtn = document.getElementById('login');
+
+        // Function to login user
+        function loginUser() {
+            const u_email = document.getElementById('email').value;
+            const u_password = document.getElementById('password').value;
+
+            if (!u_email || !u_password) {
+                alert("Please enter email and password");
+                return;
+            }
+
+            signInWithEmailAndPassword(auth, u_email, u_password)
+                .then((userCredential) => {
+                    console.log("Login successful", userCredential.user);
+                    // Successful login will trigger onAuthStateChanged
+                })
+                .catch((error) => {
+                    console.error(error);
+                    alert("Invalid Credentials. Try Again!");
+                });
+        }
+
+        loginBtn.addEventListener('click', loginUser);
+
+        // Monitor user login state
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // Redirect to user dashboard or home
+                window.location.href = "user.html";
+            } else {
+                console.log("User is not logged in");
+            }
+        });
+
+    </script>
+
+</body>
+
+</html>

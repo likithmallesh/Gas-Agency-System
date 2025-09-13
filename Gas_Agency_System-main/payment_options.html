@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Options - GasEase</title>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Quick extra styles inside page */
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .payment-options {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .payment-options h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            margin: 10px 0;
+        }
+
+        .option input {
+            margin-right: 10px;
+        }
+
+        .paytm-qr-code {
+            margin: 20px 0;
+            display: none; /* Hidden initially */
+        }
+
+        .paytm-qr-code img {
+            width: 200px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .confirm-payment {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .confirm-payment:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="payment-options">
+        <h2>Choose a Payment Method:</h2>
+
+        <div class="option">
+            <input type="radio" id="cash" name="payment" value="cash">
+            <label for="cash">Cash on Delivery</label>
+        </div>
+
+        <div class="option">
+            <input type="radio" id="paytm" name="payment" value="paytm">
+            <label for="paytm">Paytm QR Code</label>
+        </div>
+
+        <div class="paytm-qr-code" id="qrCode">
+            <img src="images/paytm-scan-code-ghrv.png" alt="Paytm QR Code">
+            <p style="font-size:14px; margin-top:5px;">Scan the QR code to pay</p>
+        </div>
+
+        <button class="confirm-payment" id="confirmBtn">Confirm Payment</button>
+    </div>
+
+    <!-- Payment Option Script -->
+    <script>
+        const cashRadio = document.getElementById('cash');
+        const paytmRadio = document.getElementById('paytm');
+        const qrCode = document.getElementById('qrCode');
+        const confirmBtn = document.getElementById('confirmBtn');
+
+        // Show QR code only when Paytm is selected
+        cashRadio.addEventListener('change', () => {
+            qrCode.style.display = 'none';
+        });
+
+        paytmRadio.addEventListener('change', () => {
+            qrCode.style.display = 'block';
+        });
+
+        confirmBtn.addEventListener('click', () => {
+            const selectedPayment = document.querySelector('input[name="payment"]:checked');
+
+            if (!selectedPayment) {
+                alert('Please select a payment method!');
+                return;
+            }
+
+            if (selectedPayment.value === 'cash') {
+                alert('Cash on Delivery selected. Your order is confirmed!');
+                // window.location.href = "order_success.html"; // Optional redirection
+            } else if (selectedPayment.value === 'paytm') {
+                alert('Please complete the payment by scanning the Paytm QR Code.');
+                // Optional: verify payment manually or move to success page
+            }
+        });
+    </script>
+
+</body>
+</html>
